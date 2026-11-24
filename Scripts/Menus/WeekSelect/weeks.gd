@@ -76,6 +76,7 @@ func _on_back_pressed() -> void:
 	if canPressNext:
 		moveCarousel(false)
 
-func _on_forward_pressed() -> void:
+
+func _on_next_pressed() -> void:
 	if canPressNext:
 		moveCarousel(true)

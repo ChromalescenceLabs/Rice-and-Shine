@@ -303,6 +303,7 @@ horizontal_alignment = 1
 anchor_mode = 0
 position_smoothing_enabled = true
 script = ExtResource("10_w8xo7")
+max_offset = Vector2(15, 20)
 
 [node name="ZoomCam" type="Camera2D" parent="CanvasLayer" unique_id=1085924845]
 anchor_mode = 0

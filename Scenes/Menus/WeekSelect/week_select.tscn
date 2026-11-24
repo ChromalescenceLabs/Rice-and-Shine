@@ -14,11 +14,12 @@
 [ext_resource type="Script" uid="uid://b04ssmipr1bcp" path="res://Scripts/Menus/WeekSelect/daybuttons.gd" id="8_7slvy"]
 [ext_resource type="Texture2D" uid="uid://mlyddi7or8f6" path="res://Assets/Sprites/Menus/WeekSelect/WEEK THREE.png" id="9_cml1r"]
 [ext_resource type="PackedScene" uid="uid://x8t8c1s62my5" path="res://Scenes/Menus/WeekSelect/week_day_button.tscn" id="9_w0hie"]
-[ext_resource type="Texture2D" uid="uid://f2rltotigf0a" path="res://Assets/Sprites/Menus/ChapterSelect/tempbutton.png" id="10_2nnt3"]
 [ext_resource type="Texture2D" uid="uid://crwdy2fe3tvdl" path="res://Assets/Sprites/Menus/WeekSelect/WEEK TWO.png" id="10_2uvjk"]
 [ext_resource type="Texture2D" uid="uid://bs8v8y0r01ty6" path="res://Assets/Sprites/Menus/WeekSelect/week one.png" id="11_agtb7"]
 [ext_resource type="FontFile" uid="uid://co3he04e7gpv" path="res://Assets/Fonts/LL KARATULA 020721.otf" id="17_w0hie"]
+[ext_resource type="PackedScene" uid="uid://dp1q8n0ma3fwt" path="res://Scenes/Menus/next.tscn" id="18_cml1r"]
 [ext_resource type="PackedScene" uid="uid://cchljdxmltrvv" path="res://Scenes/back_btn.tscn" id="19_2nnt3"]
+[ext_resource type="PackedScene" uid="uid://uib5xyk1l2ui" path="res://Scenes/Menus/previous.tscn" id="19_2uvjk"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_154id"]
 resource_local_to_scene = true
@@ -244,33 +245,30 @@ offset_top = 29.0
 offset_right = 22.0
 offset_bottom = 69.0
 
-[node name="Back" type="TextureButton" parent="WeekButton" unique_id=2060082198]
+[node name="Next" parent="WeekButton" unique_id=1197889963 instance=ExtResource("18_cml1r")]
 layout_mode = 0
-offset_left = 25.0
-offset_top = 259.0
-offset_right = 140.0
-offset_bottom = 368.0
-scale = Vector2(0.5287411, 0.5287411)
-texture_normal = ExtResource("10_2nnt3")
+offset_left = 676.0
+offset_top = 259.00003
+offset_right = 791.0
+offset_bottom = 368.00003
+scale = Vector2(0.535, 0.535)
 
-[node name="Forward" type="TextureButton" parent="WeekButton" unique_id=1677498718]
+[node name="back" parent="WeekButton" unique_id=2141579618 instance=ExtResource("19_2uvjk")]
 layout_mode = 0
-offset_left = 748.9999
-offset_top = 314.00003
-offset_right = 863.9999
-offset_bottom = 423.00003
-rotation = 3.1415927
-scale = Vector2(0.5287411, 0.5287411)
-texture_normal = ExtResource("10_2nnt3")
+offset_left = 19.000002
+offset_top = 258.0
+offset_right = 134.0
+offset_bottom = 367.0
+scale = Vector2(0.535, 0.535)
 
 [node name="Back" parent="." unique_id=1411658314 instance=ExtResource("19_2nnt3")]
 layout_mode = 0
-offset_left = 18.0
-offset_top = 634.0
-offset_right = 169.03998
-offset_bottom = 698.0
+offset_left = 1111.0
+offset_top = 23.0
+offset_right = 1262.04
+offset_bottom = 87.0
 
 [connection signal="change_week" from="Weeks" to="DESCRIPTION" method="_on_weeks_change_week"]
 [connection signal="change_week" from="Weeks" to="WeekScroll/DayButton" method="_on_weeks_change_week"]
-[connection signal="pressed" from="WeekButton/Back" to="Weeks" method="_on_back_pressed"]
-[connection signal="pressed" from="WeekButton/Forward" to="Weeks" method="_on_forward_pressed"]
+[connection signal="pressed" from="WeekButton/Next" to="Weeks" method="_on_next_pressed"]
+[connection signal="pressed" from="WeekButton/back" to="Weeks" method="_on_back_pressed"]
