@@ -71,6 +71,10 @@ scale = Vector2(1.715, 1.715)
 script = ExtResource("11_v1cdo")
 metadata/_edit_group_ = true
 
+[node name="Oiled" type="TextureRect" parent="Grill/TortaPan" unique_id=1381626226]
+
+[node name="Normal" type="TextureRect" parent="Grill/TortaPan" unique_id=751494592]
+
 [node name="Sprite2D" type="Sprite2D" parent="Grill/TortaPan" unique_id=1772105853]
 rotation = -1.5707964
 texture = ExtResource("3_l56b8")
