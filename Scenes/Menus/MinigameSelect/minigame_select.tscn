@@ -20,6 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://yoi88bteq2v3" path="res://Assets/Sprites/Logo.png" id="15_xtjuv"]
 [ext_resource type="Texture2D" uid="uid://10ppkbss4y2" path="res://Assets/Sprites/Menus/MinigameSelect/SunPlate.png" id="16_7sbiv"]
 [ext_resource type="PackedScene" uid="uid://cchljdxmltrvv" path="res://Scenes/back_btn.tscn" id="20_4f08l"]
+[ext_resource type="PackedScene" uid="uid://dniwio1arxhol" path="res://Scenes/Menus/mode_select.tscn" id="21_kwvo7"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cuu35"]
 content_margin_left = 20.0
@@ -490,6 +491,7 @@ offset_left = 14.0
 offset_top = 639.0
 offset_right = 165.03998
 offset_bottom = 703.0
+prev_scene = ExtResource("21_kwvo7")
 
 [connection signal="tree_exiting" from="." to="." method="_on_tree_exiting"]
 [connection signal="mouse_entered" from="New Selection/Container" to="New Selection/Container" method="_on_mouse_entered"]

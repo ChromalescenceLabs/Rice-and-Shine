@@ -4,6 +4,7 @@ extends TextureButton
 @onready var animation_player: AnimationPlayer = $"../../../CanvasLayer/ZoomCam/AnimationPlayer"
 const OPEN_WINDOW_STORY = preload("uid://bvg8xwug7hye5")
 @onready var node_2d: Node2D = $"../.."
+@onready var back: Button = $"../../../CanvasLayer/Back"
 
 func _on_pressed() -> void: 
 	for i in node_2d.get_children():
@@ -14,5 +15,9 @@ func _on_pressed() -> void:
 	zoom_cam.enabled = true
 	animation_player.play("zoom_story")
 	texture_normal = OPEN_WINDOW_STORY
+	
+	create_tween().tween_property(back, "modulate:a", 0, 0.5).set_trans(Tween.TRANS_CUBIC)
+	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	
 	await animation_player.animation_finished
 	SceneLoader.load_scene("uid://f5bkmxvr0cpx", 2)

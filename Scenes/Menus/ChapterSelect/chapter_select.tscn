@@ -15,6 +15,7 @@
 [ext_resource type="FontFile" uid="uid://co3he04e7gpv" path="res://Assets/Fonts/LL KARATULA 020721.otf" id="11_dqs3m"]
 [ext_resource type="FontFile" uid="uid://qh7f73okbxun" path="res://Assets/Fonts/Aladin-Regular.ttf" id="12_lxs73"]
 [ext_resource type="PackedScene" uid="uid://cchljdxmltrvv" path="res://Scenes/back_btn.tscn" id="14_lxs73"]
+[ext_resource type="PackedScene" uid="uid://dniwio1arxhol" path="res://Scenes/Menus/mode_select.tscn" id="16_0bn6v"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iloty"]
 bg_color = Color(0.31764707, 0.19215687, 0.19215687, 1)
@@ -328,10 +329,11 @@ horizontal_alignment = 1
 
 [node name="Back" parent="." unique_id=1411658314 instance=ExtResource("14_lxs73")]
 layout_mode = 0
-offset_left = 22.0
-offset_top = 638.0
-offset_right = 173.03998
-offset_bottom = 702.0
+offset_left = 23.999878
+offset_top = 18.0
+offset_right = 175.0398
+offset_bottom = 82.0
+prev_scene = ExtResource("16_0bn6v")
 
 [connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Previous" to="." method="_on_previous_pressed"]
 [connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Next" to="." method="_on_next_pressed"]

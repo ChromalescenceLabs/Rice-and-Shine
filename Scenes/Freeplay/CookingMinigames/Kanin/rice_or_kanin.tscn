@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://dj8ngma7xp07l" path="res://Assets/Sprites/Cooking_Minigames/Kanin/RiceCookerwRice.png" id="14_sbke8"]
 [ext_resource type="PackedScene" uid="uid://cp6b2av42pmrw" path="res://Scenes/Freeplay/CookingMinigames/GlobalMinigameComponents/recipe_book.tscn" id="15_h7to0"]
 [ext_resource type="Script" uid="uid://dnfxiiim3c85s" path="res://Scripts/Freeplay/CookingMinigames/Kanin/rice_cooker.gd" id="15_ienqq"]
+[ext_resource type="PackedScene" uid="uid://cchljdxmltrvv" path="res://Scenes/back_btn.tscn" id="19_dgm4y"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_idtpb"]
 size = Vector2(460, 312)
@@ -161,6 +162,12 @@ offset_top = 528.0
 offset_right = 192.0
 offset_bottom = 765.0
 scale = Vector2(0.795, 0.795)
+
+[node name="Back" parent="." unique_id=1411658314 instance=ExtResource("19_dgm4y")]
+offset_left = 17.0
+offset_top = 18.0
+offset_right = 168.03998
+offset_bottom = 82.0
 
 [connection signal="RiceCookerSection" from="." to="." method="_on_rice_cooker_section"]
 [connection signal="RiceCookerSection" from="." to="RiceCooker" method="_on_rice_or_kanin_rice_cooker_section"]

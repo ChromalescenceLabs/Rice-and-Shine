@@ -6,16 +6,17 @@
 [ext_resource type="Script" uid="uid://dtyncs318de1w" path="res://Scripts/back_btn.gd" id="4_43e16"]
 
 [node name="Back" type="Button" unique_id=1411658314]
-offset_left = -75.0
-offset_top = -32.0
-offset_right = 76.03998
-offset_bottom = 32.0
+offset_left = -51.999996
+offset_top = -22.0
+offset_right = 99.03998
+offset_bottom = 42.0
+scale = Vector2(0.685, 0.685)
 theme_override_fonts/font = ExtResource("1_8w62e")
 theme_override_font_sizes/font_size = 41
-theme_override_styles/normal = ExtResource("2_43e16")
-theme_override_styles/pressed = ExtResource("2_43e16")
-theme_override_styles/hover = ExtResource("3_cbjpg")
-theme_override_styles/hover_pressed = ExtResource("2_43e16")
+theme_override_styles/normal = ExtResource("3_cbjpg")
+theme_override_styles/pressed = ExtResource("3_cbjpg")
+theme_override_styles/hover = ExtResource("2_43e16")
+theme_override_styles/hover_pressed = ExtResource("3_cbjpg")
 text = "Back"
 script = ExtResource("4_43e16")
 

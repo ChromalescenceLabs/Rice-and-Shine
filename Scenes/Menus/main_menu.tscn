@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://cbiudsrq3kr8" path="res://Scripts/responsive_cam.gd" id="7_neey8"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rf7jh"]
+content_margin_left = 10.0
 bg_color = Color(0.19607843, 0.5803922, 0.85882354, 1)
 border_width_left = 5
 border_width_top = 5
@@ -23,6 +24,7 @@ shadow_size = 2
 shadow_offset = Vector2(5, 5)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_syw6n"]
+content_margin_left = 10.0
 bg_color = Color(0.1969659, 0.58062536, 0.85766184, 1)
 border_width_left = 5
 border_width_top = 5

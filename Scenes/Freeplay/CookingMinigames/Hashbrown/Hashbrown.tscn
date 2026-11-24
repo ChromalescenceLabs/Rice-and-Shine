@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://b761rh068s0so" path="res://Scenes/Freeplay/CookingMinigames/Hashbrown/add.tscn" id="15_s0hno"]
 [ext_resource type="PackedScene" uid="uid://dhqlppqtrs5qp" path="res://Scenes/Freeplay/CookingMinigames/Hashbrown/final_final_scene.tscn" id="16_05ltl"]
 [ext_resource type="PackedScene" uid="uid://co4qi673ep0qg" path="res://Scenes/Freeplay/CookingMinigames/Hashbrown/fryingLAST.tscn" id="17_jh2rk"]
+[ext_resource type="PackedScene" uid="uid://cchljdxmltrvv" path="res://Scenes/back_btn.tscn" id="18_05ltl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ittll"]
 
@@ -37,8 +38,8 @@ scale = Vector2(1.0023438, 1)
 texture = ExtResource("1_jjcf2")
 
 [node name="CookingBgTopDown" type="Sprite2D" parent="Control" unique_id=965929414]
-position = Vector2(-0.6443051, 182.13965)
-scale = Vector2(0.6683795, 0.8560318)
+position = Vector2(-0.6443051, 243.13965)
+scale = Vector2(0.6683795, 0.95134425)
 texture = ExtResource("2_y804u")
 
 [node name="peel" parent="." unique_id=243397758 instance=ExtResource("4_o12im")]
@@ -181,8 +182,38 @@ process_mode = 3
 [node name="molding" parent="." unique_id=2120303028 instance=ExtResource("16_05ltl")]
 visible = false
 
+[node name="mixedBowl" parent="molding/mixedBowl" parent_id_path=PackedInt32Array(2120303028, 96661074) index="0" unique_id=1619961901]
+texture = null
+
+[node name="mixedBowl2" parent="molding/mixedBowl" parent_id_path=PackedInt32Array(2120303028, 96661074) index="1" unique_id=1539020987]
+texture = null
+
+[node name="mixedBowl3" parent="molding/mixedBowl" parent_id_path=PackedInt32Array(2120303028, 96661074) index="2" unique_id=880040551]
+texture = null
+
+[node name="mixedBowl4" parent="molding/mixedBowl" parent_id_path=PackedInt32Array(2120303028, 96661074) index="3" unique_id=1095867506]
+texture = null
+
+[node name="mold" parent="molding/mold" parent_id_path=PackedInt32Array(2120303028, 559377965) index="0" unique_id=495406790]
+texture = null
+
+[node name="mold2" parent="molding/mold" parent_id_path=PackedInt32Array(2120303028, 559377965) index="1" unique_id=153586844]
+texture = null
+
+[node name="mold3" parent="molding/mold" parent_id_path=PackedInt32Array(2120303028, 559377965) index="2" unique_id=1286957797]
+texture = null
+
 [node name="frying2" parent="." unique_id=422463727 instance=ExtResource("17_jh2rk")]
 visible = false
+
+[node name="mold" parent="frying2/mold" parent_id_path=PackedInt32Array(422463727, 1122068797) index="0" unique_id=904159761]
+texture = null
+
+[node name="mold" parent="frying2/mold2" parent_id_path=PackedInt32Array(422463727, 1469427425) index="0" unique_id=1829575473]
+texture = null
+
+[node name="mold" parent="frying2/mold3" parent_id_path=PackedInt32Array(422463727, 1175093775) index="0" unique_id=507984038]
+texture = null
 
 [node name="RecipeBook" parent="." unique_id=1851881949 instance=ExtResource("10_penps")]
 offset_left = 9.0
@@ -190,6 +221,12 @@ offset_top = 528.0
 offset_right = 192.0
 offset_bottom = 765.0
 scale = Vector2(0.795, 0.795)
+
+[node name="Back" parent="." unique_id=1411658314 instance=ExtResource("18_05ltl")]
+offset_left = 17.0
+offset_top = 18.0
+offset_right = 168.03998
+offset_bottom = 82.0
 
 [connection signal="mouse_exited" from="peel/Line2D/AreaPPotato" to="peel" method="_on_area_p_potato_mouse_exited"]
 [connection signal="mouse_entered" from="peel/Peeler" to="peel" method="_on_peeler_mouse_entered"]

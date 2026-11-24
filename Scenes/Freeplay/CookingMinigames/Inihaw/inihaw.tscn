@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://ikai52yhqe3x" path="res://Scripts/Freeplay/CustomerServing/shaking.gd" id="11_6bvxl"]
 [ext_resource type="Texture2D" uid="uid://c4rus6mfbs2mx" path="res://Assets/Sprites/Cooking_Minigames/Inihaw/PepperShaker.png" id="11_6yvch"]
 [ext_resource type="PackedScene" uid="uid://cp6b2av42pmrw" path="res://Scenes/Freeplay/CookingMinigames/GlobalMinigameComponents/recipe_book.tscn" id="13_v1uch"]
+[ext_resource type="PackedScene" uid="uid://cchljdxmltrvv" path="res://Scenes/back_btn.tscn" id="14_cejby"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_4ubv0"]
 
@@ -234,6 +235,12 @@ offset_left = 1.0
 offset_top = 483.0
 offset_right = 184.0
 offset_bottom = 720.0
+
+[node name="Back" parent="." unique_id=1411658314 instance=ExtResource("14_cejby")]
+offset_left = 17.0
+offset_top = 18.0
+offset_right = 168.03998
+offset_bottom = 82.0
 
 [connection signal="chopping_finished" from="." to="." method="_on_chopping_finished"]
 [connection signal="prepSugarDone" from="." to="." method="_on_prep_sugar_done"]

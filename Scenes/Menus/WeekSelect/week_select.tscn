@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" uid="uid://dp1q8n0ma3fwt" path="res://Scenes/Menus/next.tscn" id="18_cml1r"]
 [ext_resource type="PackedScene" uid="uid://cchljdxmltrvv" path="res://Scenes/back_btn.tscn" id="19_2nnt3"]
 [ext_resource type="PackedScene" uid="uid://uib5xyk1l2ui" path="res://Scenes/Menus/previous.tscn" id="19_2uvjk"]
+[ext_resource type="PackedScene" uid="uid://f5bkmxvr0cpx" path="res://Scenes/Menus/ChapterSelect/chapter_select.tscn" id="21_2uvjk"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_154id"]
 resource_local_to_scene = true
@@ -84,6 +85,7 @@ anchors_preset = 0
 
 [node name="BG" type="Sprite2D" parent="." unique_id=267043113]
 position = Vector2(644, 357)
+scale = Vector2(1.0059115, 1.0027778)
 texture = ExtResource("1_w3k1g")
 
 [node name="DESCRIPTION" type="Label" parent="." unique_id=1229580947]
@@ -263,10 +265,11 @@ scale = Vector2(0.535, 0.535)
 
 [node name="Back" parent="." unique_id=1411658314 instance=ExtResource("19_2nnt3")]
 layout_mode = 0
-offset_left = 1111.0
-offset_top = 23.0
-offset_right = 1262.04
-offset_bottom = 87.0
+offset_left = 1158.0
+offset_top = 18.0
+offset_right = 1309.04
+offset_bottom = 82.0
+prev_scene = ExtResource("21_2uvjk")
 
 [connection signal="change_week" from="Weeks" to="DESCRIPTION" method="_on_weeks_change_week"]
 [connection signal="change_week" from="Weeks" to="WeekScroll/DayButton" method="_on_weeks_change_week"]

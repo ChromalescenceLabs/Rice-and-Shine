@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://ns536h1evtqt" path="res://Scenes/Freeplay/CookingMinigames/GlobalMinigameComponents/pan.tscn" id="10_t0yvv"]
 [ext_resource type="PackedScene" uid="uid://dyhiafkx186ho" path="res://Scenes/Freeplay/CookingMinigames/GlobalMinigameComponents/oil.tscn" id="11_st0dy"]
 [ext_resource type="PackedScene" uid="uid://cp6b2av42pmrw" path="res://Scenes/Freeplay/CookingMinigames/GlobalMinigameComponents/recipe_book.tscn" id="12_mdxbi"]
+[ext_resource type="PackedScene" uid="uid://cchljdxmltrvv" path="res://Scenes/back_btn.tscn" id="13_txoil"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8bmql"]
 particle_flag_disable_z = true
@@ -175,6 +176,12 @@ offset_left = 1.0
 offset_top = 481.0
 offset_right = 184.0
 offset_bottom = 718.0
+
+[node name="Back" parent="." unique_id=1411658314 instance=ExtResource("13_txoil")]
+offset_left = 17.0
+offset_top = 18.0
+offset_right = 168.03998
+offset_bottom = 82.0
 
 [connection signal="enter_ice" from="." to="." method="_on_enter_ice"]
 [connection signal="ice_done" from="." to="." method="_on_ice_done"]
