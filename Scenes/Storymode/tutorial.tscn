@@ -6,7 +6,12 @@
 
 [sub_resource type="GDScript" id="GDScript_cuu35"]
 script/source = "extends Node2D
+const TUTORIALBALLOON = preload(\"uid://dnr38cmhii85f\")
 @onready var tutorial_appear: AnimationPlayer = $TutorialIndicators/TutorialAppear
+const TUTORIAL = preload(\"uid://dkxjoa16kh8bx\")
+
+func _ready() -> void:
+	DialogueManager.show_dialogue_balloon_scene(TUTORIALBALLOON, TUTORIAL, \"start\")
 "
 
 [sub_resource type="Animation" id="Animation_kehq1"]
@@ -36,6 +41,7 @@ metadata/_smooth_scroll_default_mouse_filter_set = true
 [node name="TutorialIndicators" type="CanvasLayer" parent="." unique_id=1687058888]
 
 [node name="AddBowlIndicator" type="Polygon2D" parent="TutorialIndicators" unique_id=462137886]
+visible = false
 position = Vector2(-27.298239, 507.80768)
 scale = Vector2(1.2580557, 1.345007)
 color = Color(0, 0, 0, 0.6431373)
@@ -63,12 +69,12 @@ polygon = PackedVector2Array(97, 0, 97, 50, 222.3521, 50, 349, 50, 349, 0)
 
 [node name="MoneyIndicator" type="Polygon2D" parent="TutorialIndicators" unique_id=1205202402]
 visible = false
-position = Vector2(957, 0)
-scale = Vector2(0.6594854, 1)
+position = Vector2(957.06177, 0)
+scale = Vector2(0.6588487, 1)
 color = Color(0, 0, 0, 0.6431373)
 invert_enabled = true
 invert_border = 1620.0
-polygon = PackedVector2Array(97, 0, 97, 50, 349, 50, 349, 0)
+polygon = PackedVector2Array(97, 0, 97, 50, 349, 50, 349, 25.07771, 349, 0)
 
 [node name="TrashIndicator" type="Polygon2D" parent="TutorialIndicators" unique_id=887108246]
 visible = false
