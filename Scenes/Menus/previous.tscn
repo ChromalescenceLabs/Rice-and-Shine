@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://uib5xyk1l2ui"]
+
+[ext_resource type="Texture2D" uid="uid://f2rltotigf0a" path="res://Assets/Sprites/Menus/ChapterSelect/tempbutton.png" id="1_0xmcp"]
+[ext_resource type="Texture2D" uid="uid://blonbsxnkrk4t" path="res://Assets/Sprites/Menus/ChapterSelect/tempButtonHover.png" id="2_i7unn"]
+[ext_resource type="Script" uid="uid://bqachmxt4ywgb" path="res://Scripts/Menus/previous.gd" id="2_lik81"]
+
+[sub_resource type="Animation" id="Animation_1dgga"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset_transform_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_dqs3m"]
+resource_name = "hover"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset_transform_scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.175, 1.175)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lxs73"]
+_data = {
+&"RESET": SubResource("Animation_1dgga"),
+&"hover": SubResource("Animation_dqs3m")
+}
+
+[node name="Previous" type="TextureButton" unique_id=2141579618]
+offset_left = -57.0
+offset_top = -55.0
+offset_right = 58.0
+offset_bottom = 54.0
+size_flags_vertical = 4
+offset_transform_enabled = true
+texture_normal = ExtResource("1_0xmcp")
+texture_hover = ExtResource("2_i7unn")
+script = ExtResource("2_lik81")
+
+[node name="Hover" type="AnimationPlayer" parent="." unique_id=951555285]
+libraries/ = SubResource("AnimationLibrary_lxs73")
+speed_scale = 5.0
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

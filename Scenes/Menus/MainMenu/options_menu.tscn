@@ -1,9 +1,13 @@
 [gd_scene format=3 uid="uid://bqihwymm5632x"]
 
 [ext_resource type="Script" uid="uid://cei7ugrrbuetv" path="res://Scripts/Menus/Options/options_menu_buttons.gd" id="1_ajfsh"]
+[ext_resource type="StyleBox" uid="uid://dsabeskj33dsp" path="res://Assets/Styles/MainMenuNormalButtonStyle.tres" id="3_6lck5"]
+[ext_resource type="StyleBox" uid="uid://ru223rr65m5a" path="res://Assets/Styles/MainMenuHoverandPressStyle.tres" id="4_c7ppx"]
 [ext_resource type="Script" uid="uid://chv57i0s20844" path="res://Scripts/Menus/Options/options_back.gd" id="4_o2mhj"]
 [ext_resource type="Script" uid="uid://cq82el718nd8f" path="res://Scripts/Menus/MainMenu/master_slide.gd" id="5_ajfsh"]
+[ext_resource type="FontFile" uid="uid://qh7f73okbxun" path="res://Assets/Fonts/Aladin-Regular.ttf" id="6_56mjx"]
 [ext_resource type="Script" uid="uid://vel24jfsjgg2" path="res://Scripts/Menus/Options/sfx_slide.gd" id="6_ajfsh"]
+[ext_resource type="FontFile" uid="uid://co3he04e7gpv" path="res://Assets/Fonts/LL KARATULA 020721.otf" id="7_7noyh"]
 [ext_resource type="Script" uid="uid://c4ycfn1q82esg" path="res://Scripts/Menus/Options/music_slide.gd" id="7_rneub"]
 [ext_resource type="Script" uid="uid://m5qlwps42ikd" path="res://Scripts/Menus/Options/fullscreen_toggle.gd" id="8_ajfsh"]
 
@@ -14,22 +18,58 @@ corner_radius_bottom_right = 25
 corner_radius_bottom_left = 25
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_syw6n"]
-bg_color = Color(0.36970517, 0.7913994, 0.8210312, 1)
+bg_color = Color(0.9137255, 0.54901963, 0.08235294, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_838ek"]
-bg_color = Color(0.36862746, 0.7921569, 0.81960785, 1)
+bg_color = Color(0.972549, 0.6784314, 0.12941177, 1)
+corner_radius_top_left = 10
+corner_radius_bottom_left = 10
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wbndg"]
-bg_color = Color(0.36862746, 0.7921569, 0.81960785, 1)
+bg_color = Color(0.9137255, 0.54901963, 0.08235294, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a6r4q"]
-bg_color = Color(0.36862746, 0.7921569, 0.81960785, 1)
+bg_color = Color(0.972549, 0.6784314, 0.12941177, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uyb61"]
-bg_color = Color(0.36862746, 0.7921569, 0.81960785, 1)
+bg_color = Color(0.9137255, 0.54901963, 0.08235294, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_064ll"]
-bg_color = Color(0.36862746, 0.7921569, 0.81960785, 1)
+bg_color = Color(0.9712929, 0.67658734, 0.12817839, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6ihrs"]
+content_margin_left = 10.0
+content_margin_right = 10.0
+bg_color = Color(0.6, 0.6, 0.6, 0)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_22w11"]
+content_margin_left = 10.0
+bg_color = Color(0.6, 0.6, 0.6, 0)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mt0pr"]
+content_margin_left = 10.0
+bg_color = Color(0.8666667, 0.49411765, 0, 0.22352941)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w4alk"]
+content_margin_left = 10.0
+content_margin_right = 10.0
+bg_color = Color(0.8666667, 0.49411765, 0, 0.22352941)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [sub_resource type="Animation" id="Animation_wuvo6"]
 length = 0.001
@@ -163,6 +203,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -40.888916
+offset_top = -23.0
+offset_right = 40.888916
+offset_bottom = 23.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
@@ -176,9 +220,13 @@ anchor_top = 0.082
 anchor_right = 0.335
 anchor_bottom = 0.082
 offset_left = -77.80002
-offset_top = -18.04
+offset_top = -20.04
 offset_right = 77.19998
-offset_bottom = 17.96
+offset_bottom = 22.96
+theme_override_fonts/font = ExtResource("7_7noyh")
+theme_override_styles/normal = ExtResource("3_6lck5")
+theme_override_styles/pressed = ExtResource("3_6lck5")
+theme_override_styles/hover = ExtResource("4_c7ppx")
 text = "BACK
 "
 alignment = 0
@@ -186,6 +234,7 @@ script = ExtResource("4_o2mhj")
 
 [node name="Panel" type="Panel" parent="." unique_id=1986643102]
 modulate = Color(1, 1, 1, 0)
+self_modulate = Color(1, 0.6013849, 0.2389912, 1)
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.49400002
@@ -193,9 +242,9 @@ anchor_top = 0.497
 anchor_right = 0.49400002
 anchor_bottom = 0.497
 offset_left = -289.32
-offset_top = -272.84
+offset_top = -257.84
 offset_right = 289.68
-offset_bottom = 273.16
+offset_bottom = 288.16
 offset_transform_enabled = true
 offset_transform_position = Vector2(0, 689.72)
 theme_override_styles/panel = SubResource("StyleBoxFlat_qj2yo")
@@ -208,9 +257,11 @@ anchor_top = 0.29900002
 anchor_right = 0.60200006
 anchor_bottom = 0.29900002
 offset_left = -211.55804
-offset_top = -9.254013
-offset_right = 211.44196
-offset_bottom = 6.745987
+offset_top = 1.7459869
+offset_right = 211.44214
+offset_bottom = 17.745987
+offset_transform_enabled = true
+offset_transform_position = Vector2(9.41, 0)
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_syw6n")
 theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_838ek")
 max_value = 1.0
@@ -221,9 +272,11 @@ script = ExtResource("5_ajfsh")
 [node name="SFXSLIDE" type="HSlider" parent="Panel" unique_id=1029029510]
 layout_mode = 1
 offset_left = 137.0
-offset_top = 214.0
-offset_right = 560.0
-offset_bottom = 230.0
+offset_top = 225.0
+offset_right = 560.0002
+offset_bottom = 241.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(9.41, 0)
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_wbndg")
 theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_a6r4q")
 max_value = 1.0
@@ -239,9 +292,11 @@ anchor_top = 0.537
 anchor_right = 0.60200006
 anchor_bottom = 0.537
 offset_left = -211.55804
-offset_top = -8.201996
-offset_right = 211.44196
-offset_bottom = 7.798004
+offset_top = -1.2019958
+offset_right = 211.44214
+offset_bottom = 14.798004
+offset_transform_enabled = true
+offset_transform_position = Vector2(9.41, 0)
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_uyb61")
 theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_064ll")
 max_value = 1.0
@@ -257,11 +312,15 @@ anchor_top = 0.298
 anchor_right = 0.125
 anchor_bottom = 0.298
 offset_left = -64.375
-offset_top = -22.708008
-offset_right = 64.625
-offset_bottom = 22.291992
+offset_top = -11.708008
+offset_right = 64.62512
+offset_bottom = 33.291992
+offset_transform_enabled = true
+offset_transform_position = Vector2(9.41, 0)
+theme_override_fonts/normal_font = ExtResource("6_56mjx")
 theme_override_font_sizes/normal_font_size = 30
 text = "MASTER"
+vertical_alignment = 1
 
 [node name="SFXLABEL" type="RichTextLabel" parent="Panel" unique_id=1928801646]
 layout_mode = 1
@@ -271,12 +330,16 @@ anchor_top = 0.409
 anchor_right = 0.125
 anchor_bottom = 0.409
 offset_left = -64.375
-offset_top = -22.31401
-offset_right = 64.625
-offset_bottom = 22.68599
+offset_top = -11.314011
+offset_right = 64.62512
+offset_bottom = 33.68599
+offset_transform_enabled = true
+offset_transform_position = Vector2(9.41, 0)
+theme_override_fonts/normal_font = ExtResource("6_56mjx")
 theme_override_font_sizes/normal_font_size = 30
 text = "SFX
 "
+vertical_alignment = 1
 
 [node name="MUSICLABEL" type="RichTextLabel" parent="Panel" unique_id=92514645]
 layout_mode = 1
@@ -286,12 +349,16 @@ anchor_top = 0.532
 anchor_right = 0.125
 anchor_bottom = 0.532
 offset_left = -64.375
-offset_top = -22.472015
-offset_right = 64.625
-offset_bottom = 22.527985
+offset_top = -11.472015
+offset_right = 64.62512
+offset_bottom = 33.527985
+offset_transform_enabled = true
+offset_transform_position = Vector2(9.41, 0)
+theme_override_fonts/normal_font = ExtResource("6_56mjx")
 theme_override_font_sizes/normal_font_size = 30
 text = "MUSIC
 "
+vertical_alignment = 1
 
 [node name="OPTIONSLABEL" type="RichTextLabel" parent="Panel" unique_id=1848529921]
 layout_mode = 1
@@ -300,13 +367,17 @@ anchor_left = 0.51000005
 anchor_top = 0.066
 anchor_right = 0.51000005
 anchor_bottom = 0.066
-offset_left = -117.29004
-offset_top = -36.036
-offset_right = 117.70996
-offset_bottom = 35.964
-theme_override_font_sizes/normal_font_size = 50
+offset_left = -192.29004
+offset_top = -24.366
+offset_right = 180.70996
+offset_bottom = 56.964
+offset_transform_enabled = true
+offset_transform_position = Vector2(6.735, 0)
+theme_override_fonts/normal_font = ExtResource("7_7noyh")
+theme_override_font_sizes/normal_font_size = 72
 text = "OPTIONS"
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="AUDIO LABEL" type="RichTextLabel" parent="Panel" unique_id=1028122288]
 layout_mode = 1
@@ -315,13 +386,17 @@ anchor_left = 0.5
 anchor_top = 0.23300001
 anchor_right = 0.5
 anchor_bottom = 0.23300001
-offset_left = -111.5
+offset_left = -117.5
 offset_top = -36.218002
-offset_right = 123.5
+offset_right = 117.50012
 offset_bottom = 35.781998
-theme_override_font_sizes/normal_font_size = 40
+offset_transform_enabled = true
+offset_transform_position = Vector2(6.735, 0)
+theme_override_fonts/normal_font = ExtResource("7_7noyh")
+theme_override_font_sizes/normal_font_size = 50
 text = "AUDIO"
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="AUDIO LABEL2" type="RichTextLabel" parent="Panel" unique_id=2109702475]
 layout_mode = 1
@@ -330,13 +405,17 @@ anchor_left = 0.5
 anchor_top = 0.665
 anchor_right = 0.5
 anchor_bottom = 0.665
-offset_left = -175.5
+offset_left = -210.5
 offset_top = -36.090027
-offset_right = 180.5
+offset_right = 215.50018
 offset_bottom = 35.909973
-theme_override_font_sizes/normal_font_size = 40
+offset_transform_enabled = true
+offset_transform_position = Vector2(6.735, 0)
+theme_override_fonts/normal_font = ExtResource("7_7noyh")
+theme_override_font_sizes/normal_font_size = 50
 text = "MISCELLANEOUS"
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="FULLSCREEN" type="CheckButton" parent="Panel" unique_id=798558142]
 layout_mode = 1
@@ -345,11 +424,17 @@ anchor_left = 0.5
 anchor_top = 0.78900003
 anchor_right = 0.5
 anchor_bottom = 0.78900003
-offset_left = -281.5
+offset_left = -277.5
 offset_top = -35.794006
-offset_right = 278.5
+offset_right = 282.5
 offset_bottom = 36.205994
+offset_transform_position = Vector2(9.41, 0)
+theme_override_fonts/font = ExtResource("6_56mjx")
 theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_6ihrs")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_22w11")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mt0pr")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_w4alk")
 button_pressed = true
 text = "FULLSCREEN"
 script = ExtResource("8_ajfsh")

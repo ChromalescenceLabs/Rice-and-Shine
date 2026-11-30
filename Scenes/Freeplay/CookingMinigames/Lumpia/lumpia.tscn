@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://cuis4v68wi7wj" path="res://Scripts/Freeplay/CookingMinigames/Lumpia/mixing.gd" id="9_3xkko"]
 [ext_resource type="PackedScene" uid="uid://dcwdlqnrugjlk" path="res://Scenes/Freeplay/CookingMinigames/Lumpia/wrap.tscn" id="10_r7m3d"]
 [ext_resource type="Script" uid="uid://bud0oevdavpel" path="res://Scripts/Freeplay/CookingMinigames/Lumpia/wrapping.gd" id="10_ukqqi"]
+[ext_resource type="PackedScene" uid="uid://cchljdxmltrvv" path="res://Scenes/back_btn.tscn" id="13_ebkwx"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_cuu35"]
 radius = 156.76976
@@ -188,6 +189,12 @@ shape = SubResource("CircleShape2D_ab5ch")
 position = Vector2(325, 341)
 
 [node name="Frying" type="Node2D" parent="." unique_id=516377241]
+
+[node name="Back" parent="." unique_id=1411658314 instance=ExtResource("13_ebkwx")]
+offset_left = 17.0
+offset_top = 18.0
+offset_right = 168.03998
+offset_bottom = 82.0
 
 [connection signal="filling_finished" from="." to="." method="_on_filling_finished"]
 [connection signal="mincing_finished" from="." to="." method="_on_mincing_finished"]

@@ -2,10 +2,20 @@ extends Control
 
 @onready var object_container: HBoxContainer = $PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer/ObjectContainer
 @onready var scroll_container: ScrollContainer = %ScrollContainer
+@onready var previous: TextureButton = $PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Previous
+@onready var next: TextureButton = $PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Next
 
 var scroll_tween: Tween
 var targetScroll = 0
-var selected_indx : int = 0
+var selected_indx : int = 0:
+	set(value):
+		selected_indx = value
+		previous.modulate.a = 1
+		next.modulate.a = 1
+		if selected_indx == 0: 
+			previous.modulate.a = 0
+		elif selected_indx == 2: 
+			next.modulate.a = 0
 
 func _ready() -> void:
 	_set_selection()
@@ -60,4 +70,4 @@ func _select_deselect_highlight(dir_next: bool):
 				if not object == object_container.get_children()[selected_indx + 1] and not object == object_container.get_children()[selected_indx]: object.play_anim()
 			else: 
 				if not object == object_container.get_children()[selected_indx - 1] and not object == object_container.get_children()[selected_indx]: object.play_anim()
-						
+					

@@ -33,10 +33,10 @@ func _input(event: InputEvent) -> void:
 			self.position = og_pos
 		
 func _on_area_entered(area: Area2D) -> void:
-	if area is Pan: in_pan = true
+	if area is CookingPan: in_pan = true
 
 func _on_area_exited(area: Area2D) -> void:
-	if area is Pan: in_pan = false
+	if area is CookingPan: in_pan = false
 
 func cook() -> void:
 	var tw = create_tween().tween_property(eggplant_cooked_texture, "modulate:a", 1, 1)

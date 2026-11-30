@@ -1,73 +1,99 @@
 [gd_scene format=3 uid="uid://dsklae1f304tw"]
 
-[ext_resource type="Script" uid="uid://vlcjcyh7xjha" path="res://Scripts/Freeplay/Storymode/tutorial.gd" id="1_8r4ik"]
 [ext_resource type="PackedScene" uid="uid://bs83acug1c5xl" path="res://Scenes/Storymode/serving_customers_base.tscn" id="1_gm7gl"]
+[ext_resource type="PackedScene" uid="uid://csole0o4ydmgm" path="res://Scenes/Freeplay/CustomerServing/food_cont.tscn" id="3_j7ggw"]
 [ext_resource type="Texture2D" uid="uid://ckij18mlcxt5f" path="res://Assets/Sprites/StoryMode/BaseLevelBG.png" id="3_kehq1"]
 
+[sub_resource type="GDScript" id="GDScript_cuu35"]
+script/source = "extends Node2D
+const TUTORIALBALLOON = preload(\"uid://dnr38cmhii85f\")
+@onready var tutorial_appear: AnimationPlayer = $TutorialIndicators/TutorialAppear
+const TUTORIAL = preload(\"uid://dkxjoa16kh8bx\")
+
+func _ready() -> void:
+	DialogueManager.show_dialogue_balloon_scene(TUTORIALBALLOON, TUTORIAL, \"start\")
+"
+
 [sub_resource type="Animation" id="Animation_kehq1"]
-length = 0.001
+resource_name = "AddBowl"
 
-[sub_resource type="Animation" id="Animation_j7ggw"]
-resource_name = "fade"
-length = 0.5
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_1lslc"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_j7ggw"]
 _data = {
-&"RESET": SubResource("Animation_kehq1"),
-&"fade": SubResource("Animation_j7ggw")
+&"AddBowl": SubResource("Animation_kehq1")
 }
 
 [node name="Tutorial" type="Node2D" unique_id=1108877743]
-script = ExtResource("1_8r4ik")
+script = SubResource("GDScript_cuu35")
 
-[node name="BG" type="Control" parent="." unique_id=1259641382]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="Flashback" type="ColorRect" parent="BG" unique_id=707169191]
-layout_mode = 0
-offset_right = 1291.0
-offset_bottom = 729.0
-
-[node name="DefaultCutscene" type="ColorRect" parent="BG" unique_id=1570816106]
-layout_mode = 0
-offset_right = 1291.0
-offset_bottom = 729.0
-color = Color(0.9181856, 0.6048499, 1, 1)
-
-[node name="bgServing" type="TextureRect" parent="BG" unique_id=1795387670]
-visible = false
-layout_mode = 0
+[node name="bgServing" type="TextureRect" parent="." unique_id=1163029253]
 offset_right = 1280.0
 offset_bottom = 720.0
+mouse_filter = 2
 texture = ExtResource("3_kehq1")
-
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1671361734]
-modulate = Color(1, 1, 1, 0)
-offset_right = 1291.0
-offset_bottom = 729.0
-color = Color(0.040268797, 0.040268805, 0.040268797, 1)
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="ColorRect" unique_id=937191821]
-libraries/ = SubResource("AnimationLibrary_1lslc")
 
 [node name="ServingCustomersBase" parent="." unique_id=1724706127 instance=ExtResource("1_gm7gl")]
 
-[node name="CanvasLayer" parent="ServingCustomersBase/Camera2D" parent_id_path=PackedInt32Array(1724706127, 468022268) index="0" unique_id=1000877256]
+[node name="FoodCont" parent="ServingCustomersBase/Camera2D/CanvasLayer/Control/ScrollContainer/FoodConts" parent_id_path=PackedInt32Array(1724706127, 817125299) index="0" unique_id=218262186 instance=ExtResource("3_j7ggw")]
+layout_mode = 2
+mouse_filter = 1
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="TutorialIndicators" type="CanvasLayer" parent="." unique_id=1687058888]
+
+[node name="AddBowlIndicator" type="Polygon2D" parent="TutorialIndicators" unique_id=462137886]
 visible = false
+position = Vector2(-27.298239, 507.80768)
+scale = Vector2(1.2580557, 1.345007)
+color = Color(0, 0, 0, 0.6431373)
+offset = Vector2(0.5, 0.5)
+invert_enabled = true
+invert_border = 1235.1
+polygon = PackedVector2Array(30.737286, -16.713806, 75.25042, -16.713806, 75.25042, -56.862305, 30.737286, -56.862305)
+uv = PackedVector2Array(50.5, -24, 64.5, -13, 72.5, -46, 48.5, -55)
+
+[node name="WeekDayIndicator" type="Polygon2D" parent="TutorialIndicators" unique_id=2033434528]
+visible = false
+color = Color(0, 0, 0, 0.6431373)
+invert_enabled = true
+invert_border = 990.0
+polygon = PackedVector2Array(97, 0, 97, 50, 349, 50, 349, 0)
+
+[node name="TimeIndicator" type="Polygon2D" parent="TutorialIndicators" unique_id=1721577809]
+visible = false
+position = Vector2(302.0952, -1)
+scale = Vector2(0.7619049, 1.04)
+color = Color(0, 0, 0, 0.6431373)
+invert_enabled = true
+invert_border = 990.0
+polygon = PackedVector2Array(97, 0, 97, 50, 222.3521, 50, 349, 50, 349, 0)
+
+[node name="MoneyIndicator" type="Polygon2D" parent="TutorialIndicators" unique_id=1205202402]
+visible = false
+position = Vector2(957.06177, 0)
+scale = Vector2(0.6588487, 1)
+color = Color(0, 0, 0, 0.6431373)
+invert_enabled = true
+invert_border = 1620.0
+polygon = PackedVector2Array(97, 0, 97, 50, 349, 50, 349, 25.07771, 349, 0)
+
+[node name="TrashIndicator" type="Polygon2D" parent="TutorialIndicators" unique_id=887108246]
+visible = false
+color = Color(0, 0, 0, 0.6431373)
+offset = Vector2(0.5, 0.5)
+invert_enabled = true
+invert_border = 1265.0
+polygon = PackedVector2Array(1279.5, 395.5, 1235.5, 395.5, 1235.5, 522.5, 1279.5, 522.5)
+
+[node name="FoodContIndicator" type="Polygon2D" parent="TutorialIndicators" unique_id=1962000630]
+visible = false
+position = Vector2(1, -11)
+scale = Vector2(1.0173159, 1.017316)
+color = Color(0, 0, 0, 0.6431373)
+invert_enabled = true
+invert_border = 1117.5
+polygon = PackedVector2Array(0, 489, 0, 720, 243, 720, 243, 489)
+
+[node name="TutorialAppear" type="AnimationPlayer" parent="TutorialIndicators" unique_id=95882101]
+libraries/ = SubResource("AnimationLibrary_j7ggw")
 
 [editable path="ServingCustomersBase"]

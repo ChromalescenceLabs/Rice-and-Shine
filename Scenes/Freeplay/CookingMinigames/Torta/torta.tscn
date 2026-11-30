@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://cbtnrv1kgyd7g" path="res://Assets/Sprites/Cooking_Minigames/Non-specific/PanOil.png" id="19_8lmjv"]
 [ext_resource type="PackedScene" uid="uid://w3pw2r0dsx41" path="res://Scenes/Freeplay/CookingMinigames/Torta/eggplant_to_cook.tscn" id="20_8lmjv"]
 [ext_resource type="PackedScene" uid="uid://cp6b2av42pmrw" path="res://Scenes/Freeplay/CookingMinigames/GlobalMinigameComponents/recipe_book.tscn" id="21_3ih7q"]
+[ext_resource type="PackedScene" uid="uid://cchljdxmltrvv" path="res://Scenes/back_btn.tscn" id="22_m8pgb"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_y130u"]
 radius = 229.03493
@@ -70,6 +71,10 @@ position = Vector2(392, 353)
 scale = Vector2(1.715, 1.715)
 script = ExtResource("11_v1cdo")
 metadata/_edit_group_ = true
+
+[node name="Oiled" type="TextureRect" parent="Grill/TortaPan" unique_id=1381626226]
+
+[node name="Normal" type="TextureRect" parent="Grill/TortaPan" unique_id=751494592]
 
 [node name="Sprite2D" type="Sprite2D" parent="Grill/TortaPan" unique_id=1772105853]
 rotation = -1.5707964
@@ -268,6 +273,12 @@ position = Vector2(854, 433)
 [node name="RecipeBook" parent="." unique_id=1851881949 instance=ExtResource("21_3ih7q")]
 offset_top = 477.0
 offset_bottom = 714.0
+
+[node name="Back" parent="." unique_id=1411658314 instance=ExtResource("22_m8pgb")]
+offset_left = 17.0
+offset_top = 18.0
+offset_right = 168.03998
+offset_bottom = 82.0
 
 [connection signal="egg_crack_finished" from="." to="." method="_on_egg_crack_finished"]
 [connection signal="egg_mix_finished" from="." to="." method="_on_egg_mix_finished"]
